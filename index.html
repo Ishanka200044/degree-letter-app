@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a3a2a">
+<meta name="description" content="Degree Completion Letter Generator - Wayamba University">
+<title>Degree Letter Generator</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1f17;
+    --surface: #162b1e;
+    --surface2: #1e3828;
+    --accent: #4caf7d;
+    --accent2: #a8d5b5;
+    --gold: #c9a84c;
+    --text: #e8f0eb;
+    --text2: #9dbfa8;
+    --border: #2a4a35;
+    --red: #e05c5c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 20px 14px;
+    text-align: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent2);
+    letter-spacing: 0.01em;
+  }
+  header p {
+    font-size: 0.72rem;
+    color: var(--text2);
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .university-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #1a1000;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  main { padding: 20px 16px 100px; max-width: 520px; margin: 0 auto; }
+
+  .section-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 24px 0 10px;
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text2);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  input, select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  input::placeholder { color: #4a6a55; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234caf7d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  .preview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .preview-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+  }
+  .preview-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 14px;
+  }
+  .letter-preview {
+    font-family: 'Georgia', serif;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .letter-preview .placeholder {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .btn-row {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    left: 50%; transform: translateX(-50%);
+  }
+  .btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-copy {
+    background: var(--surface2);
+    color: var(--accent2);
+    border: 1px solid var(--border);
+  }
+  .btn-copy:active { background: var(--border); }
+  .btn-generate {
+    background: var(--accent);
+    color: #0a1f12;
+    flex: 1.5;
+  }
+  .btn-generate:active { opacity: 0.85; transform: scale(0.98); }
+
+  .toast {
+    position: fixed;
+    top: 80px; left: 50%; transform: translateX(-50%);
+    background: var(--accent);
+    color: #0a1f12;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border-radius: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  .info-box {
+    background: #1a2f22;
+    border: 1px solid #2a5035;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.8rem;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+  .info-box strong { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Degree Letter Generator</h1>
+  <p>Wayamba University of Sri Lanka</p>
+  <span class="university-badge">BST Honours</span>
+</header>
+
+<main>
+  <div class="info-box">
+    <strong>📋 Reminder:</strong> Letters issued on <strong>Wednesday &amp; Friday</strong> only. Call the Examinations Dept (Kuliyapitiya) <strong>one day before</strong> you visit to confirm Deputy Registrar availability.
+  </div>
+
+  <p class="section-title">Student Details</p>
+
+  <div class="field">
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="e.g. W.A.I.D. Bindusara" oninput="updatePreview()">
+  </div>
+  <div class="field">
+    <label>Index Number</label>
+    <input type="text" id="index" placeholder="e.g. 206517" oninput="updatePreview()">
+  </div>
+  <div class="field">
+    <label>GPA</label>
+    <input type="text" id="gpa" placeholder="e.g. 3.52" oninput="updatePreview()">
+  </div>
+  <div class="field">
+    <label>Class / Division</label>
+    <select id="classDiv" onchange="updatePreview()">
+      <option value="">Select your class...</option>
+      <option value="First Class">First Class</option>
+      <option value="Second Class Upper Division">Second Class Upper Division</option>
+      <option value="Second Class Lower Division">Second Class Lower Division</option>
+      <option value="General Pass">General Pass</option>
+    </select>
+  </div>
+  <div class="field">
+    <label>Date</label>
+    <input type="date" id="date" oninput="updatePreview()">
+  </div>
+
+  <p class="section-title">Letter Preview</p>
+  <div class="preview-card">
+    <div class="preview-label">📄 Request Letter</div>
+    <div class="letter-preview" id="preview"></div>
+  </div>
+</main>
+
+<div class="btn-row">
+  <button class="btn btn-copy" onclick="copyLetter()">📋 Copy</button>
+  <button class="btn btn-generate" onclick="copyLetter()">✅ Copy Letter</button>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+function getVal(id) { return document.getElementById(id).value.trim(); }
+
+function formatDate(d) {
+  if (!d) return null;
+  const dt = new Date(d);
+  const day = dt.getDate();
+  const suffix = day === 1 ? 'st' : day === 2 ? 'nd' : day === 3 ? 'rd' : 'th';
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${day}${suffix} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
+}
+
+function buildLetter(name, index, gpa, cls, date) {
+  const n = name || '[Your Name]';
+  const i = index || '[Index Number]';
+  const g = gpa || '[GPA]';
+  const c = cls || '[Class]';
+  const d = date ? formatDate(date) : '[Date]';
+  return `${n}
+Department of Biosystems Engineering
+Faculty of Agriculture and Plantation Management
+Wayamba University of Sri Lanka
+
+${d}
+
+Examinations Department
+Wayamba University of Sri Lanka
+
+Request for Degree Completion Letter
+
+Dear Sir/Madam,
+
+I am writing to kindly request you to issue my Degree Completion Letter for academic and official purposes.
+
+I have successfully completed the requirements for the award of the Bachelor of Biosystems Technology (Honours) degree from the Department of Biosystems Engineering, Faculty of Agriculture and Plantation Management, Wayamba University of Sri Lanka. I have been awarded a ${c} (GPA: ${g}).
+
+My details are as follows:
+
+Name              : ${n}
+Index Number      : ${i}
+Degree Programme  : Bachelor of Biosystems Technology (Honours)
+
+I would be grateful if you could process my request at your earliest convenience, as the letter is required for my further academic and career purposes.
+
+Thank you very much for your kind assistance.
+
+Yours faithfully,
+
+
+${n}`;
+}
+
+function updatePreview() {
+  const letter = buildLetter(getVal('name'), getVal('index'), getVal('gpa'), getVal('classDiv'), getVal('date'));
+  document.getElementById('preview').textContent = letter;
+}
+
+function copyLetter() {
+  const letter = buildLetter(getVal('name'), getVal('index'), getVal('gpa'), getVal('classDiv'), getVal('date'));
+  navigator.clipboard.writeText(letter).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  });
+}
+
+// Set today's date
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('date').value = today;
+updatePreview();
+
+// Register service worker for PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

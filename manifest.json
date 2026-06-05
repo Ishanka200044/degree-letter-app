@@ -1,0 +1,18 @@
+{
+  "name": "Degree Letter Generator",
+  "short_name": "Letter Gen",
+  "description": "Degree Completion Letter Generator - Wayamba University BST",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1f17",
+  "theme_color": "#1a3a2a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
